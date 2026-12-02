@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Selectors Practice</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 5px;
+        }
+
+        h2 {
+            font-size: 18px;
+        }
+
+        section {
+            border-bottom: 1px solid lightgray;
+            padding: 10px 0;
+        }
+
+        /* 1. Descendant Selector */
+        .descendant p {
+            color: red;
+        }
+        /* Child Selector */
+        .child > p {
+           color: blue;
+        }
+
+        .child > p:nth-child(2) {
+            color: red;
+        }
+        
+        /* 3. General Sibling Selector */
+        .general ~ p {
+            color: green;
+        }
+
+        /* 4. Adjacent Sibling Selector */
+        .adjacent + p {
+            background-color: yellow;
+        }
+
+        /* 5. is() Selector */
+        .is-selector :is(h3, p):not(:first-child) {
+            background-color: purple;
+            color: white;
+        }
+
+        /* 6. where() Selector */
+        .where-selector :where(h3, p):not(:first-child) {
+            color: darkorange;
+        }
+
+        /* 7. not() Selector */
+        .not-selector p:not(.special) {
+            background-color: lightblue;
+        }
+
+        /* 8. Empty Selector */
+        .empty-box:empty {
+            width: 35px;
+            height: 20px;
+            background-color: red;
+        }
+
+        /* 9. Required and Optional */
+        input:required {
+            background-color: lightpink;
+        }
+
+        input:optional {
+            background-color: lightgreen;
+        }
+
+        /* 10. Enabled and Disabled */
+        input:enabled {
+            background-color: lightgreen;
+        }
+
+        input:disabled {
+            background-color: black;
+            color: white;
+        }
+
+        /* 11. Checked Selector */
+        input:checked + label {
+            background-color: yellow;
+        }
+
+        /* 12. nth-child Selector */
+        .nth-child li:nth-child(2) {
+            background-color: yellow;
+        }
+
+        /* 13. nth-of-type Selector */
+        .nth-type p:nth-of-type(1) {
+            background-color: yellow;
+        }
+
+        .nth-type p:nth-of-type(2) {
+            background-color: lightblue;
+        }
+
+        /* 14. First and Last Child */
+        .first-last li:first-child {
+            background-color: lightgreen;
+        }
+
+        .first-last li:last-child {
+            background-color: greenyellow;
+        }
+
+        /* 15. Odd and Even Selector */
+        .odd-even li:nth-child(odd) {
+            background-color: red;
+            color: blue;
+        }
+
+        .odd-even li:nth-child(even) {
+            background-color: blue;
+            color: white;
+        }
+
+        /* 16. Attribute Selector */
+        input[type="text"],
+        input[type="password"],
+        input[type="email"] {
+            background-color: lightgreen;
+        }
+
+        /* 17. Attribute Value Selector */
+        a[href^="https"] {
+            color: green;
+        }
+
+        /* 18. Hover Selector */
+        .hover-btn:hover {
+            background-color: gray;
+            color: white;
+        }
+
+        /* 19. Active Selector */
+        .active-btn:active {
+            background-color: red;
+            color: white;
+        }
+
+        /* 20. Focus Selector */
+        .focus-input:focus {
+            background-color: lightgreen;
+            outline: 2px solid green;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h2>CSS SELECTOR PRACTICE</h2>
+    <hr>
+
+    <!-- 1. Descendant Selector -->
+    <section>
+        <h3>Descendant Selector</h3>
+        <div class="descendant">
+            <p>Apple</p>
+            <p>Banana</p>
+            <p>Grapes</p>
+        </div>
+    </section>
+
+    <!-- 2. Child Selector -->
+    <section>
+        <h3>Child Selector</h3>
+        <div class="child">
+            <p>Apple</p>
+            <p>Banana</p>
+            <p>Grapes</p>
+        </div>
+    </section>
+
+    <!-- 3. General Sibling Selector -->
+    <section>
+        <h3>General Sibling Selector</h3>
+        <h3 class="general">Fruits</h3>
+        <p>Apple</p>
+        <p>Banana</p>
+        <p>Grapes</p>
+    </section>
+
+    <!-- 4. Adjacent Sibling Selector -->
+    <section>
+        <h3>Adjacent Sibling Selector</h3>
+        <h3 class="adjacent">Heading</h3>
+        <p>Apple</p>
+        <p>Banana</p>
+    </section>
+
+    <!-- 5. is() Selector -->
+    <section class="is-selector">
+        <h3>is() Selector</h3>
+        <h3>Heading One</h3>
+        <h3>Heading Two</h3>
+        <p>Paragraph</p>
+    </section>
+
+    <!-- 6. where() Selector -->
+    <section class="where-selector">
+        <h3>where() Selector</h3>
+        <h3>Heading One</h3>
+        <h3>Heading Two</h3>
+        <p>Paragraph</p>
+    </section>
+
+    <!-- 7. not() Selector -->
+    <section class="not-selector">
+        <h3>not() Selector</h3>
+        <p>Apple</p>
+        <p>Banana</p>
+        <p class="special">Mango</p>
+    </section>
+
+    <!-- 8. Empty Selector -->
+    <section>
+        <h3>empty Selector</h3>
+        <div class="empty-box"></div>
+        <p>Hello</p>
+    </section>
+
+    <!-- 9. Required and Optional -->
+    <section>
+        <h3>Required and Optional Selectors</h3>
+        <input type="text" placeholder="Required Name" required>
+        <input type="text" placeholder="Optional Name">
+    </section>
+
+    <!-- 10. Enabled and Disabled -->
+    <section>
+        <h3>Enabled and Disabled Selectors</h3>
+        <input type="text" value="Enabled Input">
+        <input type="text" value="Disabled Input" disabled>
+    </section>
+
+    <!-- 11. Checked Selector -->
+    <section>
+        <h3>Checked Selector</h3>
+        <input type="checkbox" id="agree">
+        <label for="agree">I agree to terms and conditions</label>
+    </section>
+
+    <!-- 12. nth-child Selector -->
+    <section class="nth-child">
+        <h3>nth-child Selector</h3>
+        <ul>
+            <li>Apple</li>
+            <li>Banana</li>
+            <li>Mango</li>
+            <li>Grapes</li>
+        </ul>
+    </section>
+
+    <!-- 13. nth-of-type Selector -->
+    <section class="nth-type">
+        <h3>nth-of-type Selector</h3>
+        <h4>Heading One</h4>
+        <p>Paragraph One</p>
+        <h4>Heading Two</h4>
+        <p>Paragraph Two</p>
+        <p>Paragraph Three</p>
+    </section>
+
+    <!-- 14. First and Last Child -->
+    <section class="first-last">
+        <h3>First and Last Child</h3>
+        <ul>
+            <li>Apple</li>
+            <li>Banana</li>
+            <li>Mango</li>
+            <li>Grapes</li>
+        </ul>
+    </section>
+
+    <!-- 15. Odd and Even -->
+    <section class="odd-even">
+        <h3>Odd and Even</h3>
+        <ul>
+            <li>Item 1</li>
+            <li>Item 2</li>
+            <li>Item 3</li>
+            <li>Item 4</li>
+            <li>Item 5</li>
+            <li>Item 6</li>
+        </ul>
+    </section>
+
+    <!-- 16. Attribute Selector -->
+    <section>
+        <h3>Attribute Selector</h3>
+        <input type="text" placeholder="Name">
+        <input type="password" placeholder="Password">
+        <input type="email" placeholder="Email">
+    </section>
+
+    <!-- 17. Attribute Value Selector -->
+    <section>
+        <h3>Attribute Value Selector</h3>
+        <a href="https://www.google.com">Google</a><br>
+        <a href="https://www.youtube.com">YouTube</a><br>
+        <a href="https://www.instagram.com">Instagram</a>
+    </section>
+
+    <!-- 18. Hover Selector -->
+    <section>
+        <h3>Hover Selector</h3>
+        <button class="hover-btn">Move Mouse Here</button>
+    </section>
+
+    <!-- 19. Active Selector -->
+    <section>
+        <h3>Active Selector</h3>
+        <button class="active-btn">Click and Hold</button>
+    </section>
+
+    <!-- 20. Focus Selector -->
+    <section>
+        <h3>Focus Selector</h3>
+        <input class="focus-input" type="text"
+               placeholder="Click here to focus">
+    </section>
+
+</body>
+</html>
